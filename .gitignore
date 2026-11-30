@@ -1,0 +1,18 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+.env
+runs/
+.pytest_cache/
+
+# personal trading config/settings — never commit
+winfall.toml
+trading-settings*.json
+trading-settings*.jsonl
+*.log
+winfall.lock

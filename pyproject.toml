@@ -1,0 +1,33 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "winfall"
+version = "0.5.0"
+description = "The open-source Skydive alternative for Windows. Talk, it clicks — voice + screen agent that works with any model"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "Prabhash Nandan" }]
+keywords = ["ai-agent", "computer-use", "voice-assistant", "windows", "automation"]
+dependencies = []
+
+[project.optional-dependencies]
+capture = ["Pillow>=10"]
+voice = ["SpeechRecognition>=3.10"]
+background = ["uiautomation>=2.0"]
+app = ["pystray>=0.19", "Pillow>=10"]
+live = ["websockets>=12"]
+all = ["Pillow>=10", "SpeechRecognition>=3.10", "uiautomation>=2.0",
+       "pystray>=0.19"]
+
+[project.scripts]
+winfall = "winfall.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/PrabhashNandan78/winfall"
+
+[tool.setuptools.packages.find]
+where = ["src"]

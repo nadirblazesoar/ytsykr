@@ -1,0 +1,57 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+# Winfall trading profile — example config.
+# Copy to winfall.toml (next to where you run winfall, or ~/.winfall/winfall.toml)
+# and edit the paths. Paths may use ~, $HOME or %USERPROFILE%.
+# Windows paths: use forward slashes, or single-quoted literal strings
+# (as in start_command below) — backslashes inside "double quotes" are escapes.
+# No secrets belong in this file. Winfall never places or closes trades.
+
+[trading]
+settings_file = "~/.winfall/trading-settings.json"
+# journal_path = "%USERPROFILE%/trading/journal"        # .jsonl file or folder of them
+# status_file  = "%USERPROFILE%/trading/status.json"    # {"open_trade": true|false}
+currency = ""                    # e.g. "₹" or "$" for display only
+paper_min_closed = 60            # judge paper trading only after this many closed
+paper_abort_avg_r = -0.06        # abort line for average R after that point
+
+# Windows whose title matches these are guide-only: no drive input, no screenshots.
+broker_window_patterns = ["dhan", "angel", "kite", "zerodha", "upstox", "executor"]
+# Processes matching these are never closed by stack control.
+bridge_process_patterns = ["vscode_bridge", "vscode-bridge", "bridge"]
+
+[[trading.apps]]
+name = "Market Lab"
+aliases = ["market lab", "lab"]
+start_command = 'python "%USERPROFILE%\trading\market-lab\app.py"'
+process_matches = ["market-lab", "market_lab"]
+health_url = "http://127.0.0.1:8810/health"
+fix = "Start Market Lab, then reconnect the broker feed yourself (your click)."
+
+[[trading.apps]]
+name = "MWS Charts"
+aliases = ["mws", "charts", "mws charts"]
+start_command = 'python "%USERPROFILE%\trading\mws-charts\app.py"'
+process_matches = ["mws-charts", "mws_charts"]
+health_url = "http://127.0.0.1:8860/health"
+
+[[trading.apps]]
+name = "Dhan executor"
+aliases = ["executor", "dhan executor"]
+role = "executor"                # close/restart always asks first
+start_command = 'python "%USERPROFILE%\trading\dhan-bot\executor.py"'
+process_matches = ["executor.py", "dhan-bot"]
+fix = "Check the executor is in dry-run/paper mode before any live session."
+
+[[trading.apps]]
+name = "MarketNotch"
+aliases = ["notch", "marketnotch"]
+optional = true
+start_command = '"%USERPROFILE%\trading\MarketNotch\MarketNotch.exe"'
+process_matches = ["MarketNotch"]
+
+# The assistant itself, if you run it as a separate app: closed last by
+# "close everything".
+# [[trading.apps]]
+# name = "Winfall"
+# role = "self"
+# process_matches = ["winfall"]
